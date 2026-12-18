@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Suivi tank FUEL</title>
+    <meta
+      name="claude:search"
+      content="Page unique et compacte de visualisation et de simulation d'un tank de fuel cylindrique vertical mesuré par radar. En haut, on règle le pourcentage ou la distance radar et la densité ; le schéma du tank montre la zone utilisable en vert et les zones très basses et très hautes en rouge, avec le volume en m³, en litres et en tonnes en direct. Interface en français, espagnol, anglais ou darija, en bleu professionnel."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1 data-t="title">Tank FUEL</h1>
+        <div id="spec"></div>
+        <div class="langs" role="group">
+          <button type="button" data-lang="fr">FR</button><button type="button" data-lang="es">ES</button
+          ><button type="button" data-lang="en">EN</button
+          ><button type="button" data-lang="ar">الدارجة</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap ctrl">
+      <section class="box">
+        <h2 data-t="sim">Simulation</h2>
+        <div class="seg" role="radiogroup">
+          <label
+            ><input type="radio" name="mode" id="m-pct" checked /><span data-t="modePct"
+              >Pourcentage radar</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="mode" id="m-dist" /><span data-t="modeDist"
+              >Distance radar</span
+            ></label
+          >
+        </div>
+        <div class="sl" id="w-pct">
+          <input type="range" id="pct-r" min="0" max="100" step="0.1" value="70" aria-label="%" /><input
+            type="number"
+            id="pct"
+            min="0"
+            max="100"
+            step="0.1"
+            value="70"
+            inputmode="decimal"
+            aria-label="%"
+          /><span>%</span>
+        </div>
+        <div class="sl" id="w-dist" hidden>
+          <input type="range" id="dist-r" step="0.001" aria-label="m" /><input
+            type="number"
+            id="dist"
+            step="0.001"
+            inputmode="decimal"
+            aria-label="m"
+          /><span>m</span>
+        </div>
+        <p class="msg" id="smsg" aria-live="polite"></p>
+      </section>
+      <section class="box">
+        <h2 data-t="rhoS">Densité</h2>
+        <div class="sl">
+          <input type="range" id="rho-r" min="0.6" max="1.2" step="0.001" aria-label="kg/L" /><input
+            type="number"
+            id="rho"
+            min="0.6"
+            max="1.2"
+            step="0.001"
+            inputmode="decimal"
+            aria-label="kg/L"
+          /><span>kg/L</span>
+        </div>
+        <button type="button" class="small" id="reset" data-t="resetS">Défaut</button>
+        <p class="msg" id="pmsg" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <main class="wrap">
+      <div class="tankbox"><svg id="tank" role="img"></svg></div>
+      <div class="res">
+        <div class="big">
+          <b class="num" id="k-vr">–</b><span data-t="inTank">m³ de fuel dans le tank</span
+          ><span id="k-badge"></span>
+          <div class="gauge"><i id="gbar"></i></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="legend">
+          <span
+            ><i style="background: var(--green)"></i
+            ><b data-t="usable" style="font-weight: 500">Zone utilisable</b></span
+          ><span
+            ><i style="background: var(--red)"></i
+            ><span data-t="alarmZ">Très bas / très haut (LL / HH)</span></span
+          ><span
+            ><i style="background: var(--red2); opacity: 0.6"></i
+            ><span data-t="outZ">Zone morte / réserve haute</span></span
+          >
+        </div>
+      </div>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
