@@ -4,7 +4,7 @@
   // ===== Paramètres fixes du tank FUEL (à modifier ici) =====
   // H : hauteur fond→toit, D : diamètre, Rr : radar au-dessus du toit,
   // Rb : zone morte basse (0 %), Rh : réserve haute (100 %), LL / HH : alarmes en %
-  const T = { H: 8, D: 7, Rr: 1, Rb: 1.1, Rh: 0.5, LL: 5, HH: 95 };
+  const T = { H: 8, D: 7, Rr: 1, Rb: 1.1, Rh: 0.44, LL: 5, HH: 95 };
   const RHO_DEF = 0.95;
   const LOC = { fr: "fr-FR", es: "es-ES", en: "en-GB", ar: "fr-FR" };
   const LS = "tankfuel.v3";
